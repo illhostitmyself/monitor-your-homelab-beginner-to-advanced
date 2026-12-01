@@ -4,9 +4,9 @@ In a cluster pods move and their addresses change, so instead of listing targets
 
 | File | What it shows |
 |---|---|
-| `prometheus-annotations-job.yml` | The older way: scrape Services annotated `prometheus.io/scrape: "true"` |
+| `prometheus-annotations-job.yml` | The older way: scrape Services annotated `prometheus.io/scrape: "true"`. It sets `honor_labels: true` so exporters such as kube-state-metrics keep their own `namespace` label |
 | `servicemonitor.yml` | The newer way: a ServiceMonitor (from the Prometheus Operator CRDs) |
-| `crashloop-rule.yml` | A crash-loop alert, routed through the same Alertmanager and Discord channel |
+| `crashloop-rule.yml` | A crash-loop alert, routed through the same Alertmanager and Discord channel. With the Prometheus Operator, put its `groups` under the `spec` of a `PrometheusRule` |
 
 ## Two selectors, easy to mix up
 

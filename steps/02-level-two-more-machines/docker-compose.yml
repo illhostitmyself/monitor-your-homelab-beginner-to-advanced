@@ -1,0 +1,60 @@
+# Level two: the step 1 stack plus an app exporter (exportarr for Sonarr).
+# Image tags are pinned on purpose; `latest` changes under you on recreate.
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.2.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    # Fixed name so `docker stop node-exporter` works when you test the alerts.
+    container_name: node-exporter
+    # Needs the host's namespaces, otherwise it reports on its own empty container.
+    network_mode: host
+    pid: host
+    command:
+      - --path.rootfs=/host
+    volumes:
+      - /:/host:ro,rslave
+    restart: unless-stopped
+
+  cadvisor:
+    # New releases are published on ghcr.io. Older gcr.io builds (v0.52 and before)
+    # report no per-container metrics on Docker 29+ with the containerd image store.
+    image: ghcr.io/google/cadvisor:v0.61.1
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    restart: unless-stopped
+
+  # One more service per app exporter. It runs next to the app and talks to its API.
+  # Put SONARR_API_KEY=<key> in a .env file next to this one (Sonarr: Settings, General).
+  exportarr-sonarr:
+    image: ghcr.io/onedr0p/exportarr:v2.0.1
+    command: ["sonarr"]
+    environment:
+      PORT: "9707"
+      URL: "http://SONARR_HOST:8989"
+      APIKEY: "${SONARR_API_KEY}"
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
