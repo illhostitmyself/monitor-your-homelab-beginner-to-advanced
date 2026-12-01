@@ -1,0 +1,17 @@
+# Requires the ServiceMonitor CRD (Prometheus Operator project).
+# Example: scrape an exportarr sidecar exposed by a Sonarr Service.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: sonarr
+  namespace: media
+spec:
+  # Picks which Services get scraped, by label.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: sonarr
+  endpoints:
+    - port: metrics        # port NAME on the Service, not the number
+      path: /metrics
+      interval: 1m
+      scrapeTimeout: 30s

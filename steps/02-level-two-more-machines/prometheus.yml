@@ -1,0 +1,23 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Two machines now: the Docker host and the second one.
+  - job_name: node
+    static_configs:
+      - targets:
+          - "HOST_IP:9100"
+          - "SECOND_MACHINE_IP:9100"
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+
+  # One more job per app exporter. Same pattern every time.
+  - job_name: exportarr-sonarr
+    static_configs:
+      - targets: ["exportarr-sonarr:9707"]

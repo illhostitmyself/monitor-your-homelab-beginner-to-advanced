@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Job name must stay "node": the Node Exporter Full dashboard (1860) expects it.
+  # Node Exporter is on the host network, so use the host's own IP.
+  - job_name: node
+    static_configs:
+      - targets: ["HOST_IP:9100"]
+
+  # cAdvisor is on the Compose network: reach it by service name.
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]

@@ -1,0 +1,11 @@
+# Memory in use, as a percentage, per machine.
+# Use MemAvailable, not MemFree: Linux fills spare memory with cache.
+100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
+
+# Will this disk be full within 24 hours?
+# Look at the last 6h, extend the straight line 86400 seconds (24h) ahead.
+# Below zero means "on track to be full within a day". It is a guess, not a forecast.
+predict_linear(node_filesystem_avail_bytes{fstype!~"tmpfs|squashfs"}[6h], 86400)
+
+# Handy: one line per target, 1 if the last pull worked, 0 if not.
+up

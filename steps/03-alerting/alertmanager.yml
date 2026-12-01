@@ -1,0 +1,19 @@
+# discord_configs is built in since Alertmanager 0.25.
+route:
+  receiver: discord
+  group_by: [alertname, instance]   # one message per problem, not ten
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h               # how often you are reminded while it still fires
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: discord
+    # Minor alerts could go to a quieter channel with a second receiver:
+    # - matchers: ['severity="warning"']
+    #   receiver: discord-quiet
+
+receivers:
+  - name: discord
+    discord_configs:
+      # The webhook URL is a password: keep it in a file that is not in git.
+      - webhook_url_file: /etc/alertmanager/discord_webhook

@@ -1,0 +1,10 @@
+# Needs kube-state-metrics. Same Alertmanager, same Discord channel: new rule only.
+groups:
+  - name: kubernetes
+    rules:
+      - alert: PodCrashLooping
+        expr: increase(kube_pod_container_status_restarts_total[15m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.namespace }}/{{ $labels.pod }} ({{ $labels.container }}) restarted in the last 15 minutes"

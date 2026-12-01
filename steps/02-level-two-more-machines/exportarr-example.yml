@@ -1,0 +1,11 @@
+# Sketch: add this service to the Compose file from step 1.
+# Check the exportarr docs for the current image tag and variable names.
+services:
+  exportarr-sonarr:
+    image: ghcr.io/onedr0p/exportarr:v2.0.1
+    command: ["sonarr"]
+    environment:
+      PORT: "9707"
+      URL: "http://SONARR_HOST:8989"
+      APIKEY: "${SONARR_API_KEY}"
+    restart: unless-stopped

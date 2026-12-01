@@ -1,0 +1,4 @@
+# secrets and state
+.env
+secrets/
+*.tfstate
