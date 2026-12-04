@@ -1,4 +1,4 @@
-# discord_configs is built in since Alertmanager 0.25; webhook_url_file needs 0.28 or newer.
+# discord_configs is built in since Alertmanager 0.25.
 route:
   receiver: discord
   group_by: [alertname, instance]   # one message per problem, not ten

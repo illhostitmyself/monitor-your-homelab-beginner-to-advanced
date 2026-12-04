@@ -2,9 +2,6 @@
 # and reads path, scheme and port from the other prometheus.io annotations.
 # Add the annotations to a Service and it is scraped without touching this file.
 - job_name: kubernetes-services
-  # Keep the labels the exporter reports. Without this, the namespace label added
-  # below overwrites kube-state-metrics' own per-pod namespace label.
-  honor_labels: true
   kubernetes_sd_configs:
     - role: service
   relabel_configs:

@@ -20,8 +20,6 @@ services:
 
   node-exporter:
     image: prom/node-exporter:v1.9.1
-    # Fixed name so `docker stop node-exporter` works when you test the alerts.
-    container_name: node-exporter
     # Needs the host's namespaces, otherwise it reports on its own empty container.
     network_mode: host
     pid: host
@@ -32,9 +30,7 @@ services:
     restart: unless-stopped
 
   cadvisor:
-    # New releases are published on ghcr.io. Older gcr.io builds (v0.52 and before)
-    # report no per-container metrics on Docker 29+ with the containerd image store.
-    image: ghcr.io/google/cadvisor:v0.61.1
+    image: gcr.io/cadvisor/cadvisor:v0.52.1
     ports:
       - "8080:8080"
     volumes:

@@ -9,7 +9,3 @@ predict_linear(node_filesystem_avail_bytes{fstype!~"tmpfs|squashfs"}[6h], 86400)
 
 # Handy: one line per target, 1 if the last pull worked, 0 if not.
 up
-
-# The memory query for a Grafana panel filtered by a `nodename` dashboard variable.
-# Only node_uname_info has the nodename label, so join it in by instance.
-100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * on(instance) group_left(nodename) node_uname_info{nodename=~"$nodename"}
